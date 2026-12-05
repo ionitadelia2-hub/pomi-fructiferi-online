@@ -25,7 +25,7 @@
     #rootpack-announcement .rootpack-cta{background:#376f3d;color:white;text-decoration:none;border-radius:10px;padding:14px 24px;min-height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;width:100%}
     #rootpack-announcement .rootpack-cta:hover{background:#28582d}
     #rootpack-announcement .rootpack-note{font-size:12px;line-height:1.5;color:#68706a;margin:14px 0 0}
-    #rootpack-announcement .rootpack-close{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px;border:1px solid #dedbd4;border-radius:50%;background:#fff;color:#263d2b;font-size:26px;cursor:pointer;z-index:1}
+    #rootpack-announcement .rootpack-close{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;line-height:1;appearance:none;border:1px solid #dedbd4;border-radius:50%;background:#fff;color:#263d2b;font-size:26px;cursor:pointer;z-index:1}
     #rootpack-announcement :focus-visible{outline:3px solid #287e3f;outline-offset:3px}
     @media(max-width:620px){
       #rootpack-announcement{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:18px}
@@ -44,7 +44,7 @@
   modal.setAttribute("aria-labelledby", "rootpack-title");
   modal.setAttribute("aria-describedby", "rootpack-intro");
   modal.innerHTML = `<div class="rootpack-layout">
-    <button type="button" class="rootpack-close" aria-label="Închide anunțul despre pomii ambalați" autofocus>×</button>
+    <button type="button" class="rootpack-close" aria-label="Închide anunțul despre pomii ambalați" autofocus><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false" style="display:block"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <img class="rootpack-photo" src="/images/anunturi/pomi-radacina-ambalata.jpg" width="1120" height="1400" alt="Imagine ilustrativă cu pomi tineri și rădăcinile ambalate individual" decoding="async">
     <div class="rootpack-copy">
       <p class="rootpack-tag">O nouă opțiune pentru pomii tăi</p>
