@@ -1,3 +1,10 @@
+function formatTreeVariant(product, variant) {
+  if (!["pomi-fructiferi", "pomi-columnari"].includes(product.family)) return "Vârstă: " + escapeHtml(variant) + " ani";
+  const packed = variant === "ambalata" || variant.endsWith("-ambalata");
+  const age = packed ? variant.replace(/-?ambalata$/, "") : variant;
+  return (age ? "Vârstă: " + escapeHtml(age) + " ani · " : "") + (packed ? "Rădăcină ambalată" : "Rădăcină nudă");
+}
+
 const CART_KEY = "pomi-fructiferi-cart";
 
 function getCart() {
@@ -253,10 +260,10 @@ const subtotal =
             </a>
 
             ${
-  cartItem.variant
+  cartItem.variant || ["pomi-fructiferi", "pomi-columnari"].includes(product.family)
     ? `
       <span class="cart-item-variant">
-        ${product.product_type === "glob-personalizat" ? "Personalizare: " + escapeHtml(cartItem.variant.replace("-fara-text", " – fără text jos").replace("-cu-text", " – cu text jos")) : "Vârstă: " + escapeHtml(cartItem.variant) + " ani"}
+        ${product.product_type === "glob-personalizat" ? "Personalizare: " + escapeHtml(cartItem.variant.replace("-fara-text", " – fără text jos").replace("-cu-text", " – cu text jos")) : formatTreeVariant(product, cartItem.variant)}
       </span>
     `
     : ""
@@ -466,6 +473,13 @@ if (variantSelect) {
 
   selectedPrice =
     selectedOption.dataset.price || null;
+}
+
+const rootOptions = document.querySelector("[data-root-options]");
+if (rootOptions) {
+  const packed = document.querySelector('[name="root-type"]:checked')?.value === "ambalata";
+  selectedPrice = Number(selectedPrice ?? rootOptions.dataset.basePrice) + (packed ? 2 : 0);
+  if (packed) selectedVariant = selectedVariant ? selectedVariant + "-ambalata" : "ambalata";
 }
 
 const personalizationInput = document.querySelector("[data-personalization-name]");

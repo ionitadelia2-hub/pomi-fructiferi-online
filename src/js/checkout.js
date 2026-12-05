@@ -123,7 +123,7 @@ function renderCheckout() {
             </strong>
 
             <span>
-              ${variant ? (product.product_type === "glob-personalizat" ? `Personalizare: ${variant.replace("-fara-text", " – fără text jos").replace("-cu-text", " – cu text jos")}<br>` : `Vârstă: ${variant} ani<br>`) : ""}
+              ${variant || ["pomi-fructiferi", "pomi-columnari"].includes(product.family) ? (product.product_type === "glob-personalizat" ? `Personalizare: ${variant.replace("-fara-text", " – fără text jos").replace("-cu-text", " – cu text jos")}<br>` : `${formatTreeVariant(product, variant)}<br>`) : ""}
 ${personalization ? `Text: ${escapeCheckoutText(personalization)}<br>` : ""}
 ${quantity} × ${checkoutPrice(unitPrice)}
             </span>

@@ -548,6 +548,7 @@ function createProductCard(product) {
 }
 
 function createProductPage(product) {
+  const hasRootOptions = ["pomi-fructiferi", "pomi-columnari"].includes(product.family);
   function createProductSchema(product) {
   const productUrl =
     `${SITE_URL}/produse/${product.slug}/`;
@@ -850,7 +851,7 @@ return `
 }
 
             ${
-              product.root_type
+              product.root_type && !hasRootOptions
                 ? `
                   <div>
                     <span>Tip rădăcină</span>
@@ -873,6 +874,13 @@ return `
 
           </div>
 
+
+          ${hasRootOptions ? `
+          <fieldset class="product-root-options" data-root-options data-base-price="${Number(product.price)}">
+            <legend>Tipul rădăcinii</legend>
+            <label><input type="radio" name="root-type" value="nuda" checked> <span>Rădăcină nudă</span></label>
+            <label><input type="radio" name="root-type" value="ambalata"> <span>Rădăcină ambalată (+2 lei/buc.)</span></label>
+          </fieldset>` : ""}
 
           ${product.product_type === "glob-personalizat" ? `
           <div data-personalization-field hidden style="margin:16px 0">
@@ -1335,18 +1343,17 @@ const discountBadge =
   document.getElementById("product-discount-badge");
 
 function updateVariantPrice() {
-  if (!variantSelect || !currentPrice) {
+  if (!currentPrice || (!variantSelect && !document.querySelector("[data-root-options]"))) {
     return;
   }
 
   const selectedOption =
-    variantSelect.options[variantSelect.selectedIndex];
-
-  const price =
-    Number(selectedOption.dataset.price);
-
-  const oldPrice =
-    Number(selectedOption.dataset.oldPrice);
+    variantSelect ? variantSelect.options[variantSelect.selectedIndex] : null;
+  const rootOptions = document.querySelector("[data-root-options]");
+  const extra = document.querySelector('[name="root-type"]:checked')?.value === "ambalata" ? 2 : 0;
+  const price = Number(selectedOption ? selectedOption.dataset.price : rootOptions.dataset.basePrice) + extra;
+  const baseOldPrice = Number(selectedOption?.dataset.oldPrice || 0);
+  const oldPrice = baseOldPrice ? baseOldPrice + extra : 0;
 
   if (!price) {
     return;
@@ -1385,8 +1392,9 @@ function updateVariantPrice() {
   }
 }
 
-if (variantSelect && currentPrice) {
-  variantSelect.addEventListener(
+document.querySelectorAll('[name="root-type"]').forEach(input => input.addEventListener("change", updateVariantPrice));
+if (currentPrice && (variantSelect || document.querySelector("[data-root-options]"))) {
+  variantSelect?.addEventListener(
     "change",
     updateVariantPrice
   );
@@ -2506,6 +2514,8 @@ function createCartPage(products) {
       price: Number(product.price),
       image_1: product.image_1,
       product_type: product.product_type,
+      family: product.family,
+      variants: product.variants,
       stock: Number(product.stock),
     }))
   ).replace(/</g, "\\u003c");
@@ -2608,6 +2618,8 @@ function createCheckoutPage(products) {
       price: Number(product.price),
       image_1: product.image_1,
       product_type: product.product_type,
+      family: product.family,
+      variants: product.variants,
       stock: Number(product.stock),
     }))
   ).replace(/</g, "\\u003c");
